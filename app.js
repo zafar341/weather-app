@@ -22,6 +22,8 @@ const els = {
   locationButton: document.querySelector("#locationButton"),
   favoriteButton: document.querySelector("#favoriteButton"),
   toast: document.querySelector("#toast"),
+  geminiButton: document.querySelector("#geminiButton"),
+  geminiContent: document.querySelector("#geminiContent"),
 };
 
 function weatherMeta(code) {
@@ -314,5 +316,44 @@ function showToast(message) {
   clearTimeout(showToast.timer);
   showToast.timer = setTimeout(() => els.toast.classList.remove("show"), 2600);
 }
+
+async function askGemini() {
+  if (!state.weather) return;
+  els.geminiButton.disabled = true;
+  els.geminiButton.textContent = "Tahlil...";
+  els.geminiContent.innerHTML = "<p>Gemini bugungi ob-havoni tahlil qilmoqda...</p>";
+
+  try {
+    const response = await fetch("/api/gemini", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        city: state.location.name,
+        temperature: Math.round(state.weather.current.temperature_2m),
+        condition: weatherMeta(state.weather.current.weather_code).label,
+        humidity: state.weather.current.relative_humidity_2m,
+        wind: Math.round(state.weather.current.wind_speed_10m),
+        feelsLike: Math.round(state.weather.current.apparent_temperature),
+      }),
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Gemini javob bermadi");
+
+    els.geminiContent.innerHTML = `
+      <p><strong>${data.title || "Bugungi tavsiya"}</strong></p>
+      <div class="ai-grid">
+        <article><small>Kiyim</small>${data.clothing || "Ob-havoga mos kiyim tanlang."}</article>
+        <article><small>Faoliyat</small>${data.activity || "Kun rejasini ob-havoga moslang."}</article>
+        <article><small>Maslahat</small>${data.advice || "Ob-havoga ehtiyotkorlik bilan munosabat bildiring."}</article>
+      </div>`;
+  } catch (error) {
+    els.geminiContent.innerHTML = `<p>${error.message}</p>`;
+  } finally {
+    els.geminiButton.disabled = false;
+    els.geminiButton.textContent = "Yangilash";
+  }
+}
+
+els.geminiButton.addEventListener("click", askGemini);
 
 loadWeather(state.location);

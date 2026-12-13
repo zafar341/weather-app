@@ -1,8 +1,11 @@
 services:
   - type: web
     name: weather-app-zafar341
-    runtime: static
+    runtime: node
     repo: https://github.com/zafar341/weather-app
     branch: main
-    buildCommand: ""
-    staticPublishPath: .
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
