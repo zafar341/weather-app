@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#08111f" />
+    <title>Ob-havo</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f2bd59'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23fff1a6'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M7.5 18h9.1a4.4 4.4 0 0 0 .7-8.7A6 6 0 0 0 6 11a3.6 3.6 0 0 0 1.5 7Z"/></svg>
+          </span>
+          <span>Ob-havo</span>
+        </div>
+
+        <nav class="nav" aria-label="Asosiy">
+          <button class="nav-item active" type="button">
+            <svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 10v9h13v-9M9 19v-5h6v5"/></svg>
+            <span>Bosh sahifa</span>
+          </button>
+          <button class="nav-item" type="button" id="savedCitiesButton">
+            <svg viewBox="0 0 24 24"><path d="M12 21s7-4.4 7-11a7 7 0 1 0-14 0c0 6.6 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <span>Saqlanganlar</span>
+          </button>
+        </nav>
+
+        <div class="unit-switch" aria-label="Harorat birligi">
+          <button type="button" class="unit active" data-unit="c">°C</button>
+          <button type="button" class="unit" data-unit="f">°F</button>
+        </div>
+      </aside>
+
+      <section class="content">
+        <header class="topbar">
+          <form class="search" id="searchForm" autocomplete="off">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+            <input id="citySearch" type="search" placeholder="Shaharni qidirish..." aria-label="Shaharni qidirish" />
+            <kbd>⌘ K</kbd>
+            <div class="search-results" id="searchResults"></div>
+          </form>
+          <button class="location-button" id="locationButton" type="button" aria-label="Mening joylashuvim">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>
+            <span>Joylashuvim</span>
+          </button>
+        </header>
+
+        <div class="dashboard">
+          <section class="current-card" id="currentCard">
+            <div class="current-top">
+              <div>
+                <p class="eyebrow" id="dateLabel">—</p>
+                <h1 id="cityName">—</h1>
+              </div>
+              <button class="favorite-button" id="favoriteButton" type="button" aria-label="Saqlash">
+                <svg viewBox="0 0 24 24"><path d="M12 21s-8-4.7-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6.3-8 11-8 11Z"/></svg>
+              </button>
+            </div>
+
+            <div class="current-main">
+              <div class="weather-visual" id="currentIcon" aria-hidden="true"></div>
+              <div>
+                <div class="temperature"><span id="temperature">—</span><sup>°</sup></div>
+                <p class="condition" id="condition">Maʼlumot yuklanmoqda</p>
+              </div>
+            </div>
+
+            <div class="metrics">
+              <article>
+                <span class="metric-icon">
+                  <svg viewBox="0 0 24 24"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg>
+                </span>
+                <div><small>Namlik</small><strong id="humidity">—%</strong></div>
+              </article>
+              <article>
+                <span class="metric-icon">
+                  <svg viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/></svg>
+                </span>
+                <div><small>Shamol</small><strong id="wind">— km/h</strong></div>
+              </article>
+              <article>
+                <span class="metric-icon">
+                  <svg viewBox="0 0 24 24"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/><circle cx="12" cy="12" r="4"/></svg>
+                </span>
+                <div><small>His qilinadi</small><strong id="feelsLike">—°</strong></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="forecast-card">
+            <div class="section-heading">
+              <h2>7 kunlik prognoz</h2>
+              <span id="timezoneLabel">—</span>
+            </div>
+            <div class="forecast-list" id="forecastList"></div>
+          </section>
+
+          <section class="hourly-card">
+            <div class="section-heading">
+              <h2>Bugungi soatlik prognoz</h2>
+            </div>
+            <div class="hourly-list" id="hourlyList"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
